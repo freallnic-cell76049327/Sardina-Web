@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro Recreativo Sardina | Menú Digital</title>
+  <style>
+    :root {
+      --azul-oscuro: #082b6e;
+      --azul-mar: #0e4da4;
+      --azul-claro: #1c7ed6;
+      --dorado: #ffd43b;
+      --dorado-suave: #ffe066;
+      --blanco: #ffffff;
+      --fondo: #f0f4f8;
+      --texto: #1a202c;
+      --gris: #4a5568;
+      --whatsapp: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--fondo);
+      color: var(--texto);
+      padding-bottom: 85px;
+    }
+
+    /* Portada / Header */
+    header {
+      background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-mar));
+      color: var(--blanco);
+      text-align: center;
+      padding: 36px 20px 28px;
+      border-bottom: 5px solid var(--dorado);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo-circle {
+      width: 110px;
+      height: 110px;
+      background-color: var(--blanco);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid var(--dorado);
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Cuando subas tu logo.png a GitHub, descomenta la etiqueta <img> abajo */
+    <div class="logo-circle">
+      <img src="logo.jpg" alt="Centro Recreativo Sardina">
+    </div>
+
+    .logo-text {
+      color: var(--azul-oscuro);
+      font-weight: 900;
+      font-size: 1.1rem;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: var(--dorado);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      margin-bottom: 18px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-dorado {
+      background-color: var(--dorado);
+      color: var(--azul-oscuro);
+    }
+
+    .btn-ws {
+      background-color: var(--whatsapp);
+      color: var(--blanco);
+    }
+
+    /* Barra de pestañas / Categorías */
+    .tabs-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--azul-oscuro);
+      padding: 10px 12px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--blanco);
+      border: 1px solid rgba(255, 212, 59, 0.35);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background-color: var(--dorado);
+      color: var(--azul-oscuro);
+      border-color: var(--dorado);
+    }
+
+    /* Contenedor Principal */
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 14px;
+    }
+
+    .iva-banner {
+      background-color: #fff9db;
+      border-left: 5px solid var(--dorado);
+      color: #5c4300;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .category-section {
+      background-color: var(--blanco);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--azul-mar);
+    }
+
+    .category-section.hidden {
+      display: none;
+    }
+
+    .category-title {
+      color: var(--azul-oscuro);
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--dorado);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sub-title {
+      background-color: #e7f5ff;
+      color: var(--azul-oscuro);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 14px 0 8px;
+      text-transform: uppercase;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .item-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--texto);
+      padding-right: 10px;
+    }
+
+    .item-price {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--azul-mar);
+      white-space: nowrap;
+    }
+
+    /* Tabla de Licores */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 480px;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background-color: var(--azul-oscuro);
+      color: var(--dorado);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    /* Footer / Ubicación */
+    footer {
+      background-color: var(--azul-oscuro);
+      color: var(--blanco);
+      text-align: center;
+      padding: 26px 16px;
+      margin-top: 30px;
+    }
+
+    footer h3 {
+      color: var(--dorado);
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    /* Botón flotante de WhatsApp */
+    .float-ws {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background-color: var(--whatsapp);
+      color: var(--blanco);
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 200;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PORTADA -->
+  <header>
+    <div class="logo-circle">
+      <!-- Si subes tu archivo icon-192.png o logo.png a la misma carpeta en GitHub, borra el div .logo-text y usa: -->
+      <!-- <img src="logo.png" alt="Logo Sardina"> -->
+      <div class="logo-text">SARDINA<br><small style="font-size:0.65rem;color:#0e4da4;">Centro Recreativo</small></div>
+    </div>
+    <h1>Centro Recreativo Sardina</h1>
+    <p>Ambiente familiar, buena música, bebidas bien frías y lo mejor de nuestra cocina.</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn btn-dorado">Ver Menú</a>
+      <a href="https://wa.me/50588888888?text=Hola,%20quisiera%20hacer%20una%20consulta%20o%20reservar%20mesa%20en%20Centro%20Recreativo%20Sardina" target="_blank" class="btn btn-ws">Reservar por WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS INTERACTIVAS -->
+  <nav class="tabs-wrapper" id="menu">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterMenu('todos', this)">Todo</button>
+      <button class="tab-btn" onclick="filterMenu('cervezas', this)">Cervezas</button>
+      <button class="tab-btn" onclick="filterMenu('bocas', this)">Bocas</button>
+      <button class="tab-btn" onclick="filterMenu('entradas', this)">Entradas</button>
+      <button class="tab-btn" onclick="filterMenu('fritanga', this)">Fritanga</button>
+      <button class="tab-btn" onclick="filterMenu('carta', this)">A la carta</button>
+      <button class="tab-btn" onclick="filterMenu('especiales', this)">Especiales</button>
+      <button class="tab-btn" onclick="filterMenu('ninos', this)">Niños</button>
+      <button class="tab-btn" onclick="filterMenu('mariscos', this)">Mariscos</button>
+      <button class="tab-btn" onclick="filterMenu('sopas', this)">Sopas y Cocteles</button>
+      <button class="tab-btn" onclick="filterMenu('bebidas', this)">Bebidas y Extras</button>
+      <button class="tab-btn" onclick="filterMenu('licores', this)">Licores y Cigarros</button>
+    </div>
+  </nav>
+
+  <!-- MENÚ -->
+  <main>
+    <div class="iva-banner">⚠️ Todos los precios están expresados en Córdobas y <strong>no incluyen IVA</strong>.</div>
+
+    <!-- CERVEZAS -->
+    <section class="category-section" data-cat="cervezas">
+      <div class="category-title">Cervezas</div>
+      <div class="sub-title">Nacionales</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Victoria Frost</span><span class="item-price">C$ 45</span></div>
+        <div class="menu-item"><span class="item-name">Victoria Frost Litro</span><span class="item-price">C$ 75</span></div>
+        <div class="menu-item"><span class="item-name">Victoria Clásica</span><span class="item-price">C$ 55</span></div>
+        <div class="menu-item"><span class="item-name">Victoria Clásica Lata</span><span class="item-price">C$ 57</span></div>
+        <div class="menu-item"><span class="item-name">Victoria Clásica Litro</span><span class="item-price">C$ 95</span></div>
+        <div class="menu-item"><span class="item-name">Toña</span><span class="item-price">C$ 55</span></div>
+        <div class="menu-item"><span class="item-name">Toña Lata</span><span class="item-price">C$ 57</span></div>
+        <div class="menu-item"><span class="item-name">Toña Litro</span><span class="item-price">C$ 95</span></div>
+        <div class="menu-item"><span class="item-name">Toña Ultra</span><span class="item-price">C$ 55</span></div>
+        <div class="menu-item"><span class="item-name">Toña Light</span><span class="item-price">C$ 55</span></div>
+        <div class="menu-item"><span class="item-name">Boreal</span><span class="item-price">C$ 65</span></div>
+      </div>
+
+      <div class="sub-title">Internacionales</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Miller Lite</span><span class="item-price">C$ 65</span></div>
+        <div class="menu-item"><span class="item-name">Sol</span><span class="item-price">C$ 80</span></div>
+        <div class="menu-item"><span class="item-name">Heineken</span><span class="item-price">C$ 85</span></div>
+        <div class="menu-item"><span class="item-name">Heineken 0.0</span><span class="item-price">C$ 85</span></div>
+        <div class="menu-item"><span class="item-name">Paulaner</span><span class="item-price">C$ 100</span></div>
+      </div>
+
+      <div class="sub-title">RTD y Hard Seltzer</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Smirnoff Ice</span><span class="item-price">C$ 90</span></div>
+        <div class="menu-item"><span class="item-name">Bamboo 350ml</span><span class="item-price">C$ 60</span></div>
+        <div class="menu-item"><span class="item-name">Bamboo 473ml</span><span class="item-price">C$ 72</span></div>
+        <div class="menu-item"><span class="item-name">Spark</span><span class="item-price">C$ 57</span></div>
+        <div class="menu-item"><span class="item-name">Adán &amp; Eva</span><span class="item-price">C$ 60</span></div>
+      </div>
+
+      <div class="sub-title">Cubetazo (Pedí 6, Pagá 5) y Preparadas</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Cubetazo Victoria Frost</span><span class="item-price">Consultar</span></div>
+        <div class="menu-item"><span class="item-name">Cubetazo Victoria Clásica / Toña / Light</span><span class="item-price">Consultar</span></div>
+        <div class="menu-item"><span class="item-name">Michelada preparada</span><span class="item-price">C$ 87</span></div>
+        <div class="menu-item"><span class="item-name">Chelada preparada</span><span class="item-price">C$ 87</span></div>
+      </div>
+    </section>
+
+    <!-- BOCAS -->
+    <section class="category-section" data-cat="bocas">
+      <div class="category-title">Bocas</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Cerdo frito</span><span class="item-price">C$ 230</span></div>
+        <div class="menu-item"><span class="item-name">Cerdo asado</span><span class="item-price">C$ 230</span></div>
+        <div class="menu-item"><span class="item-name">Costillas de cerdo (asadas, fritas o BBQ)</span><span class="item-price">C$ 270</span></div>
+        <div class="menu-item"><span class="item-name">Carne res asada</span><span class="item-price">C$ 250</span></div>
+        <div class="menu-item"><span class="item-name">Hígado asado, entomatado</span><span class="item-price">C$ 200</span></div>
+        <div class="menu-item"><span class="item-name">Corazón asado</span><span class="item-price">C$ 230</span></div>
+        <div class="menu-item"><span class="item-name">Alas picantes, BBQ o rostizadas</span><span class="item-price">C$ 240</span></div>
+        <div class="menu-item"><span class="item-name">Pollo asado o rostizado</span><span class="item-price">C$ 230</span></div>
+        <div class="menu-item"><span class="item-name">Churros de pollo</span><span class="item-price">C$ 230</span></div>
+        <div class="menu-item"><span class="item-name">Bistec encebollado</span><span class="item-price">C$ 260</span></div>
+      </div>
+    </section>
+
+    <!-- ENTRADAS -->
+    <section class="category-section" data-cat="entradas">
+      <div class="category-title">Entradas</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Frijoles con crema o queso</span><span class="item-price">C$ 180</span></div>
+        <div class="menu-item"><span class="item-name">Frijoles con crema y queso</span><span class="item-price">C$ 190</span></div>
+        <div class="menu-item"><span class="item-name">Frijoles con chorizo</span><span class="item-price">C$ 220</span></div>
+        <div class="menu-item"><span class="item-name">Maduro con crema o queso</span><span class="item-price">C$ 180</span></div>
+        <div class="menu-item"><span class="item-name">Maduro con crema y queso</span><span class="item-price">C$ 190</span></div>
+        <div class="menu-item"><span class="item-name">Papas con crema</span><span class="item-price">C$ 160</span></div>
+        <div class="menu-item"><span class="item-name">Papas con queso</span><span class="item-price">C$ 170</span></div>
+        <div class="menu-item"><span class="item-name">Tostones con queso</span><span class="item-price">C$ 180</span></div>
+        <div class="menu-item"><span class="item-name">Repochetas</span><span class="item-price">C$ 180</span></div>
+        <div class="menu-item"><span class="item-name">Gallopinto con carne desmenuzada</span><span class="item-price">C$ 220</span></div>
+        <div class="menu-item"><span class="item-name">Arroz aguado con pollo o cerdo</span><span class="item-price">C$ 220</span></div>
+        <div class="menu-item"><span class="item-name">Arroz con chorizo</span><span class="item-price">C$ 220</span></div>
+        <div class="menu-item"><span class="item-name">Tostones con bolitas de carne</span><span class="item-price">C$ 190</span></div>
+        <div class="menu-item"><span class="item-name">Tostones mixtos</span><span class="item-price">C$ 190</span></div>
+        <div class="menu-item"><span class="item-name">Tacos carne de res o pollo</span><span class="item-price">C$ 200</span></div>
+      </div>
+    </section>
+
+    <!-- FRITANGA -->
+    <section class="category-section" data-cat="fritanga">
+      <div class="category-title">Fritanga</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Tajadas con queso</span><span class="item-price">C$ 190</span></div>
+        <div class="menu-item"><span class="item-name">Tajadas con res</span><span class="item-price">C$ 260</span></div>
+        <div class="menu-item"><span class="item-name">Tajadas con cerdo</span><span class="item-price">C$ 250</span></div>
+        <div class="menu-item"><span class="item-name">Tajadas con pollo</span><span class="item-price">C$ 250</span></div>
+      </div>
+    </section>
+
+    <!-- A LA CARTA -->
+    <section class="category-section" data-cat="carta">
+      <div class="category-title">A la carta</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Lomo de cerdo empanizado</span><span class="item-price">C$ 360</span></div>
+        <div class="menu-item"><span class="item-name">Lomo de cerdo a la plancha o asado</span><span class="item-price">C$ 360</span></div>
+        <div class="menu-item"><span class="item-name">Brocheta de cerdo o pollo</span><span class="item-price">C$ 370</span></div>
+        <div class="menu-item"><span class="item-name">Cerdo asado o frito</span><span class="item-price">C$ 360</span></div>
+        <div class="menu-item"><span class="item-name">Costilla de cerdo (asada, frita o BBQ)</span><span class="item-price">C$ 480</span></div>
+        <div class="menu-item"><span class="item-name">Lomo de costilla (res, plancha, asado)</span><span class="item-price">C$ 480</span></div>
+        <div class="menu-item"><span class="item-name">Lomo de res a la plancha</span><span class="item-price">C$ 450</span></div>
+        <div class="menu-item"><span class="item-name">Brocheta de res</span><span class="item-price">C$ 430</span></div>
+        <div class="menu-item"><span class="item-name">Carne de res asada</span><span class="item-price">C$ 410</span></div>
+        <div class="menu-item"><span class="item-name">Bistec encebollado o entomatado</span><span class="item-price">C$ 420</span></div>
+        <div class="menu-item"><span class="item-name">Churros de pollo</span><span class="item-price">C$ 360</span></div>
+        <div class="menu-item"><span class="item-name">Corazón asado</span><span class="item-price">C$ 360</span></div>
+        <div class="menu-item"><span class="item-name">Hígado asado o entomatado</span><span class="item-price">C$ 330</span></div>
+        <div class="menu-item"><span class="item-name">Lengua en salsa</span><span class="item-price">C$ 440</span></div>
+        <div class="menu-item"><span class="item-name">Churrasco</span><span class="item-price">C$ 450</span></div>
+        <div class="menu-item"><span class="item-name">Jalapeño</span><span class="item-price">C$ 450</span></div>
+        <div class="menu-item"><span class="item-name">Pollo asado</span><span class="item-price">C$ 360</span></div>
+        <div class="menu-item"><span class="item-name">Pollo rostizado</span><span class="item-price">C$ 360</span></div>
+        <div class="menu-item"><span class="item-name">Filete de pollo a la plancha</span><span class="item-price">C$ 370</span></div>
+        <div class="menu-item"><span class="item-name">Alas de pollo (picante, rostizada o BBQ)</span><span class="item-price">C$ 370</span></div>
+        <div class="menu-item"><span class="item-name">Nachos de pollo o de res</span><span class="item-price">C$ 360</span></div>
+      </div>
+    </section>
+
+    <!-- ESPECIALES -->
+    <section class="category-section" data-cat="especiales">
+      <div class="category-title">Especiales de la casa</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Plato variado especial</span><span class="item-price">C$ 1,080</span></div>
+        <div class="menu-item"><span class="item-name">Variado mediano</span><span class="item-price">C$ 760</span></div>
+      </div>
+    </section>
+
+    <!-- COMBO DE NIÑOS -->
+    <section class="category-section" data-cat="ninos">
+      <div class="category-title">Combo de niños</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Hamburguesas con papas</span><span class="item-price">C$ 170</span></div>
+        <div class="menu-item"><span class="item-name">Combo de pollo con papas</span><span class="item-price">C$ 170</span></div>
+        <div class="menu-item"><span class="item-name">Hot Dog combo</span><span class="item-price">C$ 170</span></div>
+      </div>
+    </section>
+
+    <!-- MARISCOS -->
+    <section class="category-section" data-cat="mariscos">
+      <div class="category-title">Mariscos</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Pescado frito (Salsa a la Tipitapa)</span><span class="item-price">Según tamaño</span></div>
+        <div class="menu-item"><span class="item-name">Camarones en salsa o al ajillo</span><span class="item-price">C$ 460</span></div>
+        <div class="menu-item"><span class="item-name">Camarones empanizados o a la plancha</span><span class="item-price">C$ 460</span></div>
+        <div class="menu-item"><span class="item-name">Arroz con camarones</span><span class="item-price">C$ 460</span></div>
+        <div class="menu-item"><span class="item-name">Langosta al ajillo o en salsa</span><span class="item-price">C$ 460</span></div>
+        <div class="menu-item"><span class="item-name">Langosta a la plancha</span><span class="item-price">C$ 470</span></div>
+        <div class="menu-item"><span class="item-name">Filete de pescado (plancha o ajillo)</span><span class="item-price">C$ 400</span></div>
+        <div class="menu-item"><span class="item-name">Churros de pescados</span><span class="item-price">C$ 410</span></div>
+      </div>
+    </section>
+
+    <!-- SOPAS Y COCTELES -->
+    <section class="category-section" data-cat="sopas">
+      <div class="category-title">Sopas y Cocteles</div>
+      <div class="sub-title">Sopas</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Res</span><span class="item-price">C$ 180</span></div>
+        <div class="menu-item"><span class="item-name">Pollo</span><span class="item-price">C$ 180</span></div>
+        <div class="menu-item"><span class="item-name">Mariscos</span><span class="item-price">C$ 470</span></div>
+      </div>
+      <div class="sub-title">Cocteles</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Conchas</span><span class="item-price">C$ 220</span></div>
+        <div class="menu-item"><span class="item-name">Camarones</span><span class="item-price">C$ 230</span></div>
+      </div>
+    </section>
+
+    <!-- BEBIDAS Y EXTRAS -->
+    <section class="category-section" data-cat="bebidas">
+      <div class="category-title">Bebidas y Extras</div>
+      <div class="sub-title">Bebidas</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Agua Fuente Pura</span><span class="item-price">C$ 35</span></div>
+        <div class="menu-item"><span class="item-name">Agua Gasificada</span><span class="item-price">C$ 40</span></div>
+        <div class="menu-item"><span class="item-name">Prix Cola</span><span class="item-price">C$ 35</span></div>
+        <div class="menu-item"><span class="item-name">Jugo Kerns</span><span class="item-price">C$ 35</span></div>
+        <div class="menu-item"><span class="item-name">Jugo Tropical</span><span class="item-price">C$ 35</span></div>
+        <div class="menu-item"><span class="item-name">Gaseosas</span><span class="item-price">C$ 35</span></div>
+        <div class="menu-item"><span class="item-name">Jugos de botellas</span><span class="item-price">C$ 35</span></div>
+        <div class="menu-item"><span class="item-name">Té frío o caliente</span><span class="item-price">C$ 35</span></div>
+        <div class="menu-item"><span class="item-name">Refresco natural</span><span class="item-price">C$ 35</span></div>
+        <div class="menu-item"><span class="item-name">Limonada</span><span class="item-price">C$ 40</span></div>
+        <div class="menu-item"><span class="item-name">Café</span><span class="item-price">C$ 35</span></div>
+        <div class="menu-item"><span class="item-name">Café con leche</span><span class="item-price">C$ 50</span></div>
+      </div>
+      <div class="sub-title">Extras</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Arroz</span><span class="item-price">C$ 40</span></div>
+        <div class="menu-item"><span class="item-name">Ensalada</span><span class="item-price">C$ 50</span></div>
+        <div class="menu-item"><span class="item-name">Tostones</span><span class="item-price">C$ 50</span></div>
+        <div class="menu-item"><span class="item-name">Maduro</span><span class="item-price">C$ 50</span></div>
+        <div class="menu-item"><span class="item-name">Papas</span><span class="item-price">C$ 50</span></div>
+        <div class="menu-item"><span class="item-name">Queso</span><span class="item-price">C$ 50</span></div>
+        <div class="menu-item"><span class="item-name">Crema</span><span class="item-price">C$ 30</span></div>
+        <div class="menu-item"><span class="item-name">Chimichurri</span><span class="item-price">C$ 50</span></div>
+        <div class="menu-item"><span class="item-name">Frijoles</span><span class="item-price">C$ 50</span></div>
+        <div class="menu-item"><span class="item-name">Gallo Pinto</span><span class="item-price">C$ 50</span></div>
+        <div class="menu-item"><span class="item-name">Salsa Jalapeña</span><span class="item-price">C$ 50</span></div>
+        <div class="menu-item"><span class="item-name">Salsa Rosada</span><span class="item-price">C$ 30</span></div>
+        <div class="menu-item"><span class="item-name">Extra Hielo</span><span class="item-price">C$ 30</span></div>
+        <div class="menu-item"><span class="item-name">Extra Limón</span><span class="item-price">C$ 20</span></div>
+        <div class="menu-item"><span class="item-name">Extra Chile</span><span class="item-price">C$ 30</span></div>
+      </div>
+    </section>
+
+    <!-- LICORES Y CIGARROS -->
+    <section class="category-section" data-cat="licores">
+      <div class="category-title">Licores y Cigarros</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Licor</th>
+              <th>Trago</th>
+              <th>1/4</th>
+              <th>1/2</th>
+              <th>Botella</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Johnnie Walker Rojo</td><td>C$ 120</td><td>C$ 600</td><td>C$ 1,000</td><td>C$ 1,800</td></tr>
+            <tr><td>Johnnie Walker Negro</td><td>C$ 160</td><td>C$ 950</td><td>C$ 1,900</td><td>C$ 3,800</td></tr>
+            <tr><td>Chivas Regal</td><td>—</td><td>C$ 950</td><td>C$ 1,900</td><td>C$ 3,800</td></tr>
+            <tr><td>Finlandia</td><td>C$ 120</td><td>C$ 600</td><td>C$ 1,000</td><td>C$ 1,800</td></tr>
+            <tr><td>Stolichnaya</td><td>C$ 120</td><td>C$ 600</td><td>C$ 1,000</td><td>C$ 1,800</td></tr>
+            <tr><td>Tequila Jimador</td><td>C$ 120</td><td>C$ 600</td><td>C$ 1,000</td><td>C$ 1,800</td></tr>
+            <tr><td>Ron FDC 18 años</td><td>C$ 150</td><td>C$ 650</td><td>C$ 1,250</td><td>C$ 2,400</td></tr>
+            <tr><td>Ron FDC 12 años</td><td>C$ 150</td><td>C$ 500</td><td>C$ 1,000</td><td>C$ 1,700</td></tr>
+            <tr><td>Ron FDC Cristalino</td><td>C$ 150</td><td>C$ 500</td><td>C$ 700</td><td>C$ 1,300</td></tr>
+            <tr><td>Ultra Lite</td><td>C$ 55</td><td>C$ 200</td><td>C$ 330</td><td>C$ 615</td></tr>
+            <tr><td>Extra Lite</td><td>C$ 55</td><td>C$ 220</td><td>C$ 355</td><td>C$ 665</td></tr>
+            <tr><td>Gran Reserva</td><td>C$ 60</td><td>C$ 250</td><td>C$ 430</td><td>C$ 835</td></tr>
+            <tr><td>Vino Tinto y Blanco</td><td>—</td><td>—</td><td>—</td><td>C$ 650</td></tr>
+            <tr><td>Vino Tinto y Blanco Especiales</td><td>—</td><td>—</td><td>—</td><td>C$ 950</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-title">Cigarros</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="item-name">Presentación 10 unidades</span><span class="item-price">C$ 120</span></div>
+        <div class="menu-item"><span class="item-name">Fósforos</span><span class="item-price">C$ 6</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <h3>Centro Recreativo Sardina</h3>
+    <p>📍 Nicaragua • Abiertos para atenderte con la mejor atención.</p>
+    <p>Precios no incluyen IVA.</p>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a href="https://wa.me/50588888888?text=Hola,%20quisiera%20información%20de%20Centro%20Recreativo%20Sardina" target="_blank" class="float-ws">
+    💬 WhatsApp
+  </a>
+
+  <script>
+    function filterMenu(category, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.category-section').forEach(sec => {
+        if (category === 'todos' || sec.getAttribute('data-cat') === category) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
