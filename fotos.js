@@ -1,13 +1,12 @@
 // Archivo de relación: "Nombre exacto del plato en el menú": "nombre-de-la-foto.jpg"
 
   // Bocas y Entradas
-const FOTOS_MENU=
- {
-  "Cerdo frito": cerdo-frito.jpg",
-  "Tajadas con queso": tajadas-queso.jpg",
-  "Tostones mixtos": tostones-mixtos.jpg",
+const FOTOS_MENU = {
+  "Cerdo frito": "cerdo-frito.jpg",
+  "Carne de res asada": "carne-asada.jpg",
+  "Plato variado especial": "variado-especial.jpg",
   "Res": "sopa-res.jpg"
-  // Especiales y Mariscos
+};  // Especiales y Mariscos
   "Plato variado especial": variado-especial.jpg",
   "Variado mediano": variado-mediano.jpg",
   "Pescado frito (Salsa a la Tipitapa)":pescado-frito.jpg",
