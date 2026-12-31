@@ -708,14 +708,50 @@
   <a href="https://wa.me/50588888888?text=Hola,%20quisiera%20información%20de%20Centro%20Recreativo%20Sardina" target="_blank" class="float-ws">
     💬 WhatsApp
   </a>
+<!-- Barra flotante del pedido -->
+<div id="cart-bar" onclick="abrirCarrito()">
+  <span id="cart-count">🛒 0 items</span>
+  <span id="cart-total-bar">C$ 0</span>
+</div>
 
+<!-- Ventana emergente para revisar y enviar el pedido -->
+<div id="cart-modal" onclick="if(event.target === this) cerrarCarrito()">
+  <div class="cart-content">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="color:#0e4da4; margin:0;">Tu Pedido</h3>
+      <button onclick="cerrarCarrito()" style="background:none; border:none; font-size:1.3rem; cursor:pointer;">✖</button>
+    </div>
+
+    <div id="cart-items-list"></div>
+
+    <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:1.1rem; margin-top:12px; color:#0e4da4;">
+      <span>Subtotal:</span>
+      <span id="cart-subtotal">C$ 0</span>
+    </div>
+    <p style="font-size:0.8rem; color:#666; margin:4px 0 10px;">* Precios no incluyen IVA ni costo de envío.</p>
+
+    <select id="tipo-pedido" class="cart-select" onchange="toggleDireccion()">
+      <option value="Delivery">🛵 Delivery (Envío a domicilio)</option>
+      <option value="Para llevar">🥡 Para llevar (Retirar en local)</option>
+      <option value="En el local">🍽️ En el local / Mesa</option>
+    </select>
+
+    <input type="text" id="cliente-nombre" class="cart-input" placeholder="Tu nombre">
+    <input type="text" id="cliente-direccion" class="cart-input" placeholder="Dirección exacta o referencia (para Delivery)">
+
+    <button class="btn-send-wa" onclick="enviarPedidoWhatsApp()">📲 Enviar Pedido por WhatsApp</button>
+  </div>
+</div>
   
     <script src="fotos.js"></script>
 <script>
+  <script>
+  const WHATSAPP_NUMERO = "50588888888"; // <-- Cambia por el número real de Sardina
+  let carrito = {};
+
   function filterMenu(category, btn) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-
     document.querySelectorAll('.category-section').forEach(sec => {
       if (category === 'todos' || sec.getAttribute('data-cat') === category) {
         sec.classList.remove('hidden');
@@ -724,6 +760,162 @@
       }
     });
   }
+
+  function abrirFotoGrande(src, titulo) {
+    const overlay = document.createElement("div");
+    overlay.style.cssText = `
+      position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 9999; padding: 20px; cursor: pointer;
+    `;
+    overlay.innerHTML = `
+      <img src="${src}" alt="${titulo}" style="max-width:95%; max-height:75vh; border-radius:12px; border:3px solid #ffd43b;">
+      <p style="color:#ffd43b; font-weight:bold; margin-top:12px; font-size:1.1rem;">${titulo}</p>
+      <p style="color:#ffffff; font-size:0.85rem; margin-top:4px;">Toca en cualquier parte para cerrar</p>
+    `;
+    overlay.onclick = () => overlay.remove();
+    document.body.appendChild(overlay);
+  }
+
+  function agregarAlCarrito(nombre, precio) {
+    if (!carrito[nombre]) carrito[nombre] = { precio: precio, qty: 0 };
+    carrito[nombre].qty++;
+    actualizarBarra();
+  }
+
+  function cambiarCantidad(nombre, delta) {
+    if (!carrito[nombre]) return;
+    carrito[nombre].qty += delta;
+    if (carrito[nombre].qty <= 0) delete carrito[nombre];
+    actualizarBarra();
+    renderCarrito();
+  }
+
+  function actualizarBarra() {
+    let totalQty = 0, totalPrecio = 0;
+    for (let k in carrito) {
+      totalQty += carrito[k].qty;
+      totalPrecio += carrito[k].qty * carrito[k].precio;
+    }
+    const bar = document.getElementById("cart-bar");
+    if (totalQty > 0) {
+      bar.style.display = "flex";
+      document.getElementById("cart-count").textContent = `🛒 Ver pedido (${totalQty})`;
+      document.getElementById("cart-total-bar").textContent = `C$ ${totalPrecio}`;
+    } else {
+      bar.style.display = "none";
+      cerrarCarrito();
+    }
+  }
+
+  function abrirCarrito() {
+    renderCarrito();
+    document.getElementById("cart-modal").style.display = "flex";
+  }
+
+  function cerrarCarrito() {
+    document.getElementById("cart-modal").style.display = "none";
+  }
+
+  function toggleDireccion() {
+    const tipo = document.getElementById("tipo-pedido").value;
+    const dir = document.getElementById("cliente-direccion");
+    if (tipo === "Delivery") {
+      dir.style.display = "block";
+      dir.placeholder = "Dirección exacta o referencia (para Delivery)";
+    } else if (tipo === "En el local") {
+      dir.style.display = "block";
+      dir.placeholder = "Número de mesa";
+    } else {
+      dir.style.display = "none";
+    }
+  }
+
+  function renderCarrito() {
+    const list = document.getElementById("cart-items-list");
+    list.innerHTML = "";
+    let subtotal = 0;
+    for (let nombre in carrito) {
+      const item = carrito[nombre];
+      const lineTotal = item.qty * item.precio;
+      subtotal += lineTotal;
+      list.innerHTML += `
+        <div class="cart-row">
+          <div style="flex:1; padding-right:8px;">
+            <div style="font-weight:bold; font-size:0.95rem;">${nombre}</div>
+            <div style="color:#666; font-size:0.85rem;">C$ ${item.precio} c/u</div>
+          </div>
+          <div class="qty-controls" style="display:flex; align-items:center; gap:8px;">
+            <button onclick="cambiarCantidad('${nombre.replace(/'/g, "\\'")}', -1)">-</button>
+            <span>${item.qty}</span>
+            <button onclick="cambiarCantidad('${nombre.replace(/'/g, "\\'")}', 1)">+</button>
+          </div>
+        </div>
+      `;
+    }
+    document.getElementById("cart-subtotal").textContent = `C$ ${subtotal}`;
+  }
+
+  function enviarPedidoWhatsApp() {
+    const tipo = document.getElementById("tipo-pedido").value;
+    const nombre = document.getElementById("cliente-nombre").value.trim() || "Cliente";
+    const direccion = document.getElementById("cliente-direccion").value.trim();
+
+    let msg = `Hola *Centro Recreativo Sardina*, quisiera realizar un pedido:\n\n`;
+    let subtotal = 0;
+    for (let k in carrito) {
+      const it = carrito[k];
+      const tot = it.qty * it.precio;
+      subtotal += tot;
+      msg += `• ${it.qty}x ${k} (C$ ${tot})\n`;
+    }
+    msg += `\n*Subtotal:* C$ ${subtotal} (+ IVA si aplica)\n`;
+    msg += `*Tipo:* ${tipo}\n`;
+    msg += `*Nombre:* ${nombre}\n`;
+    if (direccion && tipo !== "Para llevar") {
+      msg += `*${tipo === "Delivery" ? "Dirección" : "Mesa"}:* ${direccion}\n`;
+    }
+
+    const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank");
+  }
+
+  // Conecta fotos.js y agrega el botón + a cada plato con precio
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".menu-item").forEach(item => {
+      const nameEl = item.querySelector(".item-name");
+      const priceEl = item.querySelector(".item-price");
+      if (!nameEl) return;
+
+      const nombrePlato = nameEl.textContent.trim();
+
+      // 1. Foto miniatura (si existe en fotos.js)
+      if (typeof FOTOS_MENU !== "undefined" && FOTOS_MENU[nombrePlato]) {
+        const rutaFoto = FOTOS_MENU[nombrePlato];
+        const img = document.createElement("img");
+        img.src = rutaFoto;
+        img.alt = nombrePlato;
+        img.style.cssText = "width:56px; height:56px; border-radius:8px; object-fit:cover; margin-right:10px; flex-shrink:0; border:2px solid #ffd43b; cursor:pointer;";
+        img.onerror = () => img.remove();
+        img.onclick = () => abrirFotoGrande(rutaFoto, nombrePlato);
+        item.insertBefore(img, nameEl);
+      }
+
+      // 2. Botón + para pedir (extrae el número del precio en Córdobas)
+      if (priceEl) {
+        const matchPrecio = priceEl.textContent.replace(/,/g, "").match(/\d+/);
+        if (matchPrecio) {
+          const precioNum = parseInt(matchPrecio[0], 10);
+          const btnAdd = document.createElement("button");
+          btnAdd.className = "btn-add";
+          btnAdd.textContent = "+";
+          btnAdd.onclick = () => agregarAlCarrito(nombrePlato, precioNum);
+          item.appendChild(btnAdd);
+        }
+      }
+    });
+  });
+</script>
 
   // Ventana (lightbox) para ver la foto en grande al tocarla
   function abrirFotoGrande(src, titulo) {
