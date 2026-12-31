@@ -360,13 +360,15 @@
       z-index: 9999;
     }
     .cart-content {
-      background: #fff;
-      width: 100%;
-      max-width: 500px;
-      border-radius: 20px 20px 0 0;
-      padding: 20px;
-      max-height: 85vh;
-      overflow-y: auto;
+      box-sizing: border-box;
+  background: #fff;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px 20px 0 0;
+  padding: 20px;
+  max-height: 85vh;
+  overflow-y: auto;
+      
     }
     .cart-row {
       display: flex;
@@ -385,6 +387,7 @@
       cursor: pointer;
     }
     .cart-input, .cart-select {
+      box-sizing: border-box;
       width: 100%;
       padding: 10px;
       margin-top: 8px;
@@ -697,7 +700,16 @@
       </div>
     </section>
   </main>
-
+<section style="max-width: 1000px; margin: 30px auto; padding: 0 16px;">
+  <h2 style="color: #0e4da4; border-bottom: 3px solid #ffd43b; padding-bottom: 6px; margin-bottom: 14px; font-size: 1.25rem;">
+    Piscinas y el Lugar
+  </h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+    <img src="piscina1.jpg" alt="Piscina Centro Recreativo Sardina" onclick="abrirFotoGrande(this.src, 'Piscinas')" style="width:100%; height:140px; object-fit:cover; border-radius:10px; border:2px solid #ffd43b; cursor:pointer;">
+    <img src="piscina2.jpg" alt="Área recreativa" onclick="abrirFotoGrande(this.src, 'Área recreativa')" style="width:100%; height:140px; object-fit:cover; border-radius:10px; border:2px solid #ffd43b; cursor:pointer;">
+    <img src="local1.jpg" alt="Ambiente familiar" onclick="abrirFotoGrande(this.src, 'El lugar')" style="width:100%; height:140px; object-fit:cover; border-radius:10px; border:2px solid #ffd43b; cursor:pointer;">
+  </div>
+</section>
   <footer>
     <h3>Centro Recreativo Sardina</h3>
     <p>📍 Nicaragua • Abiertos para atenderte con la mejor atención.</p>
