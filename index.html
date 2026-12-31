@@ -627,18 +627,63 @@
   </a>
 
   <script>
-    function filterMenu(category, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+    <script src="fotos.js"></script>
+<script>
+  function filterMenu(category, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
 
-      document.querySelectorAll('.category-section').forEach(sec => {
-        if (category === 'todos' || sec.getAttribute('data-cat') === category) {
-          sec.classList.remove('hidden');
-        } else {
-          sec.classList.add('hidden');
-        }
-      });
-    }
+    document.querySelectorAll('.category-section').forEach(sec => {
+      if (category === 'todos' || sec.getAttribute('data-cat') === category) {
+        sec.classList.remove('hidden');
+      } else {
+        sec.classList.add('hidden');
+      }
+    });
+  }
+
+  // Ventana (lightbox) para ver la foto en grande al tocarla
+  function abrirFotoGrande(src, titulo) {
+    const overlay = document.createElement("div");
+    overlay.style.cssText = `
+      position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 9999; padding: 20px; cursor: pointer;
+    `;
+    overlay.innerHTML = `
+      <img src="${src}" alt="${titulo}" style="max-width:95%; max-height:75vh; border-radius:12px; border:3px solid #ffd43b;">
+      <p style="color:#ffd43b; font-weight:bold; margin-top:12px; font-size:1.1rem;">${titulo}</p>
+      <p style="color:#ffffff; font-size:0.85rem; margin-top:4px;">Toca en cualquier parte para cerrar</p>
+    `;
+    overlay.onclick = () => overlay.remove();
+    document.body.appendChild(overlay);
+  }
+
+  // Conecta fotos.js con cada plato automáticamente
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof FOTOS_MENU === "undefined") return;
+
+    document.querySelectorAll(".menu-item").forEach(item => {
+      const nameEl = item.querySelector(".item-name");
+      if (!nameEl) return;
+
+      const nombrePlato = nameEl.textContent.trim();
+      const rutaFoto = FOTOS_MENU[nombrePlato];
+
+      if (rutaFoto) {
+        const img = document.createElement("img");
+        img.src = rutaFoto;
+        img.alt = nombrePlato;
+        img.style.cssText = "width:56px; height:56px; border-radius:8px; object-fit:cover; margin-right:10px; flex-shrink:0; border:2px solid #ffd43b; cursor:pointer;";
+        img.onerror = () => img.remove();
+        
+        // Al tocar la miniatura (o el plato), se abre en grande
+        img.onclick = () => abrirFotoGrande(rutaFoto, nombrePlato);
+        item.insertBefore(img, nameEl);
+      }
+    });
+  });
+</script>
   </script>
 </body>
 </html>
