@@ -1,5 +1,5 @@
 // Archivo de relación: "Nombre exacto del plato en el menú": "nombre-de-la-foto.jpg"
-const FOTOS_MENU = {
+ {
   // Bocas y Entradas
   "Cerdo frito": "fotos/cerdo-frito.jpg",
   "Tajadas con queso": "fotos/tajadas-queso.jpg",
