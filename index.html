@@ -324,6 +324,103 @@
       align-items: center;
       gap: 8px;
       z-index: 200;
+     
+    /* Botón + para agregar al pedido */
+    .btn-add {
+      background: #0e4da4;
+      color: #ffd43b;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-left: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn-add:active { transform: scale(0.92); }
+
+    /* Barra inferior fija del carrito */
+    #cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 480px;
+      background: #0e4da4;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 30px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      z-index: 998;
+      border: 2px solid #ffd43b;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Ventana emergente del pedido */
+    #cart-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .cart-content {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 20px 20px 0 0;
+      padding: 20px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .qty-controls button {
+      background: #e9ecef;
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .cart-input, .cart-select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .btn-send-wa {
+      width: 100%;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      margin-top: 14px;
+      cursor: pointer;
+    }
     }
   </style>
 </head>
