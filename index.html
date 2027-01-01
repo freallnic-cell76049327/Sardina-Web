@@ -943,28 +943,6 @@
 </script>
 
   
-  // Conecta fotos.js con cada plato automáticamente
-  document.addEventListener("DOMContentLoaded", () => {
-    if (typeof FOTOS_MENU === "undefined") return;
-
-    document.querySelectorAll(".menu-item").forEach(item => {
-      const nameEl = item.querySelector(".item-name");
-      if (!nameEl) return;
-
-      const nombrePlato = nameEl.textContent.trim();
-      const rutaFoto = FOTOS_MENU[nombrePlato];
-
-      if (rutaFoto) {
-        const img = document.createElement("img");
-        img.src = rutaFoto;
-        img.alt = nombrePlato;
-        img.style.cssText = "width:56px; height:56px; border-radius:8px; object-fit:cover; margin-right:10px; flex-shrink:0; border:2px solid #ffd43b; cursor:pointer;";
-        img.onerror = () => img.remove();
-        
-        // Al tocar la miniatura (o el plato), se abre en grande
-        img.onclick = () => abrirFotoGrande(rutaFoto, nombrePlato);
-        item.insertBefore(img, nameEl);
-      }
     });
   });
 </script>
