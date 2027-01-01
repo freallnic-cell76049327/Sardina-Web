@@ -17,7 +17,29 @@
       --gris: #4a5568;
       --whatsapp: #25d366;
     }
+/* Contenedor que recorta el texto para que no desborde la pantalla */
+.marquee-box {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+  margin: 8px 0;
+}
 
+/* El texto que se mueve de derecha a izquierda */
+.marquee-text {
+  display: inline-block;
+  padding-left: 100%;
+  animation: volarHorizontal 10s linear infinite;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffd43b; /* Dorado a juego con tus botones */
+}
+
+@keyframes volarHorizontal {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
     * {
       box-sizing: border-box;
       margin: 0;
@@ -104,10 +126,9 @@ margin-bottom: 10px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
     /* Cuando subas tu logo.png a GitHub, descomenta la etiqueta <img> abajo */
-    <div class="logo-circle">
-  <img src="logo.jpg" alt="Centro Recreativo Sardina">
+   <div class="marquee-box">
+  <span class="marquee-text">Centro Recreativo Sardina</span>
 </div>
-
     .logo-text {
       color: var(--azul-oscuro);
       font-weight: 900;
